@@ -39,7 +39,47 @@
 ### Step 12: 
   Stop
 # Program:
+#include <stdio.h>
+
+void callByValue(int a, int b)
+{
+    int temp;
+
+    temp = a;
+    a = b;
+    b = temp;
+
+    printf("Inside Call by Value: a = %d, b = %d\n", a, b);
+}
+
+void callByReference(int *a, int *b)
+{
+    int temp;
+
+    temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main()
+{
+    int a = 10, b = 20;
+
+    printf("Before swapping: a = %d, b = %d\n", a, b);
+
+    callByValue(a, b);
+
+    printf("After Call by Value: a = %d, b = %d\n", a, b);
+
+    callByReference(&a, &b);
+
+    printf("After Call by Reference: a = %d, b = %d\n", a, b);
+
+    return 0;
+}
 # Output:
+<img width="338" height="251" alt="Screenshot 2026-12-19 115504" src="https://github.com/user-attachments/assets/029208bb-c0a1-4afc-b6d1-e37fec39a95e" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +117,37 @@
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+int fibonacci(int n)
+{
+    if(n == 0)
+        return 0;
+    else if(n == 1)
+        return 1;
+    else
+        return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int main()
+{
+    int n, i;
+
+    printf("Enter the number of terms: ");
+    scanf("%d", &n);
+
+    printf("Fibonacci Series:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("%d ", fibonacci(i));
+    }
+
+    return 0;
+}
 # Output:
+<img width="287" height="206" alt="Screenshot 2026-12-19 115634" src="https://github.com/user-attachments/assets/164422e9-9864-4f3a-821b-f9c85e15f4f1" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +189,40 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+#include <stdio.h>
+
+void printNumbers(int lower, int upper)
+{
+    if(lower > upper)
+        return;
+
+    printf("%d ", lower);
+
+    printNumbers(lower + 2, upper);
+}
+
+int main()
+{
+    int lower, upper;
+
+    printf("Enter lower limit: ");
+    scanf("%d", &lower);
+
+    printf("Enter upper limit: ");
+    scanf("%d", &upper);
+
+    if(lower % 2 == 0)
+        printf("Even numbers: ");
+    else
+        printf("Odd numbers: ");
+
+    printNumbers(lower, upper);
+
+    return 0;
+}
 # Output:
+<img width="420" height="232" alt="Screenshot 2026-12-19 115800" src="https://github.com/user-attachments/assets/48039111-1928-4df8-8428-51843ac3593e" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +264,41 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int *ptr, n, i, sum = 0;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    ptr = (int *)calloc(n, sizeof(int));
+
+    if(ptr == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    printf("Enter %d integers:\n", n);
+
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &ptr[i]);
+        sum = sum + ptr[i];
+    }
+
+    printf("Sum = %d", sum);
+
+    free(ptr);
+
+    return 0;
+}
 # Output:
+<img width="312" height="352" alt="Screenshot 2026-12-19 120235" src="https://github.com/user-attachments/assets/d3e6404a-1fe0-4fde-a858-3d4c64517f0a" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +334,40 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+void display(int a[], int n)
+{
+    int i;
+
+    printf("Array elements are:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("%d ", a[i]);
+    }
+}
+
+int main()
+{
+    int a[100], n, i;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter array elements:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+    }
+
+    display(a, n);
+
+    return 0;
+}
 # Output:
+<img width="352" height="327" alt="Screenshot 2026-12-19 120330" src="https://github.com/user-attachments/assets/581443bd-b7b2-4992-87f0-7929b8dd2419" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
